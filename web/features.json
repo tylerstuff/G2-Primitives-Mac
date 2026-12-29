@@ -1,0 +1,83 @@
+{
+  "display": {
+    "width": 576,
+    "height": 288,
+    "layers": 8,
+    "lists": 4,
+    "list_rows": 20,
+    "row_bytes": 63,
+    "text_bytes": 999,
+    "border_px": [0, 5],
+    "border_intensity": [0, 15],
+    "border_radius_px": [0, 10],
+    "padding_px": [0, 32]
+  },
+  "inputs": ["left", "right", "ring"],
+  "gestures": ["tap", "double_tap", "swipe_up", "swipe_down", "long_press", "release"],
+  "motion": {
+    "axes": ["x", "y", "z"],
+    "interval_ms": [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+  },
+  "features": [
+    {
+      "name": "Text & layout",
+      "path": "Workbench",
+      "detail": "Place up to eight text or list regions. Adjust borders and padding. Update just the text that changed."
+    },
+    {
+      "name": "Lists",
+      "path": "Workbench",
+      "detail": "Up to 20 rows. One region receives input. Native selection events still need testing on this pair."
+    },
+    {
+      "name": "Touch & R1",
+      "path": "Workbench",
+      "detail": "Tap, double tap, swipe, long press and release. Hold events depend on firmware. The ring routes through the glasses."
+    },
+    {
+      "name": "Motion",
+      "path": "Workbench",
+      "detail": "Subscribe to three axes at 100–1,000 ms intervals. This pair delivered about 10 Hz. No separate yaw rate was observed."
+    },
+    {
+      "name": "Device snapshot",
+      "path": "Workbench",
+      "detail": "Read battery, firmware, brightness and optical presets on connection. Availability varies by firmware."
+    },
+    {
+      "name": "Reusable layouts",
+      "path": "Workbench",
+      "detail": "Use the folder next to Layers to save or load a page. Export its parameters for a licensed Enterprise app."
+    },
+    {
+      "name": "Still images",
+      "path": "CLI",
+      "detail": "g2 image accepts PNG or JPEG. The G2 displays 16 shades of green. Full-screen transfers take seconds."
+    },
+    {
+      "name": "Magnetic heading",
+      "path": "CLI",
+      "detail": "g2 compass uses the stock navigation screen. On this firmware it owns the display and updates at about 1 Hz."
+    },
+    {
+      "name": "Four microphones",
+      "path": "Even Hub",
+      "detail": "Even Hub 0.0.14+ can deliver 16 kHz mono audio, an estimated speaker role and an optional direction tag. This workbench leaves microphones off."
+    },
+    {
+      "name": "Wear & charging",
+      "path": "Even Hub",
+      "detail": "The phone bridge reports worn, charging and case state. The wear-detection preference is separate from current wear state."
+    },
+    {
+      "name": "Menus & widgets",
+      "path": "Even Hub",
+      "detail": "Context menus, dashboard widgets, lifecycle events and opt-in notifications use the Even app."
+    },
+    {
+      "name": "Location & photos",
+      "path": "Phone",
+      "detail": "Location, photo picker and camera capture use the phone. The G2 has no camera or speaker."
+    }
+  ]
+}

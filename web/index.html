@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>G2 Primitives</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <h1>
+          <svg viewBox="0 0 44 22" aria-hidden="true">
+            <path
+              d="M1 6Q1 3 5 3H14Q19 3 19 7L18 13Q17 18 12 18H9Q4 18 3 14L1 6ZM25 7Q25 3 30 3H39Q43 3 43 6L41 14Q40 18 35 18H32Q27 18 26 13L25 7ZM19 8Q22 6 25 8"
+            /></svg
+          >G2 Primitives
+        </h1>
+        <div class="toolbar">
+          <button id="features"><i data-symbol="stack"></i>Capabilities</button>
+          <button id="api"><i data-symbol="code"></i>Local API</button>
+          <button id="mirror" class="primary">
+            <i data-symbol="bluetooth"></i><span>Mirror to G2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="error" role="alert" hidden></p>
+      <div class="board">
+        <section class="box lens">
+          <div class="line">
+            <div class="group">
+              <h2>Lens preview</h2>
+              <span class="tag">576 × 288</span>
+            </div>
+            <div class="group">
+              <button
+                id="grid"
+                title="Toggle layout guides"
+                aria-label="Layout guides"
+                aria-pressed="false"
+              >
+                <i data-symbol="grid"></i>
+              </button>
+              <button id="save" aria-label="Download preview" title="Download preview">
+                <i data-symbol="download"></i>
+              </button>
+              <button id="expand" aria-label="Expand lens" title="Expand lens">
+                <i data-symbol="expand"></i>
+              </button>
+            </div>
+          </div>
+          <canvas width="576" height="288" aria-label="G2 lens output"></canvas>
+          <div class="line fine">
+            <span class="status" id="link"><b></b> <span>Simulation only</span></span>
+            <span id="write">No display writes</span>
+          </div>
+        </section>
+        <section class="box editor">
+          <div class="line">
+            <div class="group">
+              <h2>Layers</h2>
+              <span class="tag" id="count">0 / 8</span>
+            </div>
+            <div class="group">
+              <button id="clear" class="mini">Clear lens</button>
+              <button
+                id="layouts"
+                class="icon"
+                aria-label="Import or export layout"
+                title="Import or export layout"
+              >
+                <i data-symbol="folder"></i>
+              </button>
+              <button id="new" class="icon soft" aria-label="New layer" title="New layer">
+                <i data-symbol="plus"></i>
+              </button>
+            </div>
+          </div>
+          <div id="layers"></div>
+          <form id="form">
+            <div class="line">
+              <h3 id="edit-title">New layer</h3>
+              <button type="button" class="mini" id="cancel" hidden>Cancel</button>
+            </div>
+            <div class="seg" id="type">
+              <button type="button" data-kind="text" aria-pressed="true">
+                <i data-symbol="type"></i> Text
+              </button>
+              <button type="button" data-kind="list" aria-pressed="false">
+                <i data-symbol="list"></i> List
+              </button>
+            </div>
+            <label class="compose">
+              <span class="line"><span id="caption">Content</span><small id="length"></small></span>
+              <textarea
+                id="content"
+                rows="3"
+                placeholder="Enter text for the lenses"
+                aria-label="Layer content"
+                spellcheck="false"
+              ></textarea>
+            </label>
+            <div class="geometry">
+              <label>X<input id="x" type="number" required min="0" max="575" value="32" /></label>
+              <label>Y<input id="y" type="number" required min="0" max="287" value="88" /></label>
+              <label>Width<input id="width" type="number" required min="1" max="576" value="512" /></label>
+              <label>Height<input id="height" type="number" required min="1" max="288" value="64" /></label>
+            </div>
+            <details id="styling">
+              <summary>Border &amp; padding</summary>
+              <div class="geometry">
+                <label>Border<input id="border" type="number" required min="0" max="5" value="0" /></label>
+                <label
+                  >Padding<input id="padding" type="number" required min="0" max="32" value="0"
+                /></label>
+                <label
+                  >Intensity<input id="border_color" type="number" required min="0" max="15" value="15"
+                /></label>
+                <label
+                  >Radius<input id="border_radius" type="number" required min="0" max="10" value="0"
+                /></label>
+              </div>
+            </details>
+            <label class="capture"
+              ><input type="checkbox" id="capture" checked />Receive input on this layer</label
+            >
+            <small id="hint">Add a layer, then drag it in the preview.</small>
+            <div class="actions">
+              <button type="button" id="remove" aria-label="Remove layer" title="Remove layer">
+                <i data-symbol="trash"></i></button
+              ><button type="submit" id="apply" class="primary">Add text</button>
+            </div>
+          </form>
+        </section>
+        <section class="box signals">
+          <div class="tabs" aria-label="Device controls">
+            <button data-tab="input" aria-pressed="true">Input</button>
+            <button data-tab="motion" aria-pressed="false">Motion</button>
+            <button data-tab="device" aria-pressed="false">Device</button>
+          </div>
+          <div id="input" class="tab">
+            <div class="source-row">
+              <span>Input source</span>
+              <div class="seg">
+                <button data-source="left">Left temple</button
+                ><button data-source="right" aria-pressed="true">Right temple</button
+                ><button data-source="ring">R1 ring</button>
+              </div>
+            </div>
+            <div id="buttons" class="buttons">
+              <button data-input="tap"><i data-symbol="tap"></i>Tap</button>
+              <button data-input="double_tap"><i data-symbol="double"></i>Double tap</button>
+              <button data-input="swipe_up"><i data-symbol="up"></i>Swipe up</button>
+              <button data-input="swipe_down"><i data-symbol="down"></i>Swipe down</button>
+              <button data-input="long_press"><i data-symbol="hold"></i>Long press</button>
+              <button data-input="release"><i data-symbol="release"></i>Release</button>
+            </div>
+            <p class="fine">
+              Simulated gestures appear in the event log. Long press starts a timer. Release ends it.
+            </p>
+          </div>
+          <div id="motion" class="tab" hidden>
+            <div class="line">
+              <label for="pace">G2 sample interval</label
+              ><select id="pace">
+                <option value="0">Off</option>
+              </select>
+            </div>
+            <div id="axes"></div>
+            <div class="line fine">
+              <span id="rate">No samples</span><button id="sample" class="soft">Send sample</button>
+            </div>
+            <p class="fine" id="motion-note">
+              Move an axis to simulate a reading. A hardware interval applies when mirrored.
+            </p>
+          </div>
+          <div id="device" class="tab" hidden>
+            <div id="snapshot"></div>
+            <p class="fine">
+              Read-only snapshot on connection. A dash means no value was reported. Wear detection shows the
+              saved preference. The current wear state comes from Even Hub.
+            </p>
+          </div>
+        </section>
+        <section class="box events">
+          <div class="line">
+            <div class="group">
+              <h2>Event log</h2>
+              <span class="tag" id="seq">0</span>
+            </div>
+            <button id="clear-events" class="mini">Clear</button>
+          </div>
+          <div id="rows"></div>
+        </section>
+      </div>
+    </main>
+    <dialog id="guide">
+      <div class="line">
+        <h2 id="guide-title">Capabilities</h2>
+        <button id="close" aria-label="Close"><i data-symbol="close"></i></button>
+      </div>
+      <div id="guide-body"></div>
+    </dialog>
+  </body>
+</html>

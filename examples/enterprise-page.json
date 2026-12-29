@@ -1,0 +1,59 @@
+{
+  "listObjects": [
+    {
+      "borderColor": 15,
+      "borderRadius": 0,
+      "borderWidth": 0,
+      "containerId": 3,
+      "containerName": "g3",
+      "height": 156,
+      "isEventCapture": true,
+      "itemContainer": {
+        "isItemSelectBorderEnabled": true,
+        "itemNames": [
+          "First",
+          "Second",
+          "Third"
+        ],
+        "itemWidth": 512
+      },
+      "paddingLength": 0,
+      "width": 512,
+      "xPosition": 32,
+      "yPosition": 92,
+      "zOrderIndex": 3
+    }
+  ],
+  "textObjects": [
+    {
+      "borderColor": 15,
+      "borderRadius": 0,
+      "borderWidth": 0,
+      "containerId": 1,
+      "containerName": "g1",
+      "content": "Choose a row",
+      "height": 42,
+      "isEventCapture": false,
+      "paddingLength": 0,
+      "width": 320,
+      "xPosition": 32,
+      "yPosition": 24,
+      "zOrderIndex": 1
+    },
+    {
+      "borderColor": 15,
+      "borderRadius": 0,
+      "borderWidth": 0,
+      "containerId": 2,
+      "containerName": "g2",
+      "content": "1 / 3",
+      "height": 42,
+      "isEventCapture": false,
+      "paddingLength": 0,
+      "width": 162,
+      "xPosition": 382,
+      "yPosition": 24,
+      "zOrderIndex": 2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+/target/
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Private project history, captured data and local device files
+/archive/
+/captures/
+*.lc3
+*.wav
+*.log
+*.pem
+*.p12
+/credentials/
+/licenses/

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.g2.bluetooth</string>
+    <key>CFBundleName</key>
+    <string>G2</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Find and connect to your Even G2 glasses and R1 ring to show your custom display and receive gestures.</string>
+</dict>
+</plist>
