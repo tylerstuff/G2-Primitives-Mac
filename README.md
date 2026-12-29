@@ -21,6 +21,10 @@ For a starting point, click the folder beside **Layers**, choose **Open JSON**, 
 
 The workbench binds to IPv4 loopback only. It requires no API key, reads no `.env` files and makes no cloud requests. Browser policies disable microphone, camera and location access. The local API trusts processes on this Mac. Avoid exposing its port through a proxy or tunnel.
 
+## Live translation demo
+
+The optional [English and Korean translation demo](demos/translate/README.md) streams speech from the Mac microphone to OpenAI and displays two lines of subtitles on the G2 or in the simulator. Double-tap a temple or the R1 to open the language picker, swipe to highlight a language, then tap to select it. The demo runs as a separate Rust package and requires an OpenAI API key.
+
 ## Start a Rust offshoot
 
 With the simulator running, use a second terminal in this directory.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Live translation · G2</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/translate.js"></script>
+  </head>
+  <body data-mode="idle">
+    <header>
+      <button type="button" id="glasses" disabled>
+        <svg viewBox="0 0 40 20" aria-hidden="true">
+          <path
+            d="M2 6Q1 3 6 3h8q4 0 4 4l-1 6q-1 4-5 4H9q-5 0-6-5ZM38 6q1-3-4-3h-8q-4 0-4 4l1 6q1 4 5 4h3q5 0 6-5ZM18 8q2-2 4 0"
+          />
+        </svg>
+        <span id="link">Checking G2…</span>
+      </button>
+      <div id="language">
+        Auto
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" /></svg>
+        <select aria-label="Subtitle language" id="target">
+          <option value="en">English</option>
+          <option value="ko">Korean</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="Translated subtitles">
+        <div id="wave" aria-hidden="true"></div>
+        <h1 id="caption">Live translation</h1>
+        <p id="hint" role="status">Double-tap the G2 to choose a language</p>
+      </section>
+    </main>
+    <footer>
+      <div class="controls">
+        <button type="button" id="toggle" disabled>
+          <svg viewBox="0 0 24 24" class="mic" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3" />
+          </svg>
+          <svg viewBox="0 0 24 24" class="stop" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="3" />
+          </svg>
+          <span>Start translating</span>
+        </button>
+        <button class="secondary" type="button" id="sample" hidden>Try sample</button>
+        <button class="secondary" type="button" id="restore" hidden>Restore display</button>
+      </div>
+      <small id="privacy">Audio goes to OpenAI only while translating.</small>
+    </footer>
+  </body>
+</html>
